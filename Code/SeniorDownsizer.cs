@@ -11,8 +11,8 @@ using System.Reflection;
 namespace SeniorDownsizer
 {
     /// <summary>
-    /// Summary of function: Centralizes persistent mod settings backed by ColossalFramework's GameSettings (.cgs) serializer.
-    /// Remarks, usage and other pertinent details: Automatically initializes default values when SeniorDownsizer.cgs has no saved entry,
+    /// Centralizes persistent mod settings backed by ColossalFramework's GameSettings (.cgs) serializer.
+    /// Automatically initializes default values when SeniorDownsizer.cgs has no saved entry,
     /// and loads existing values on subsequent runs.
     /// </summary>
     public static class ModSettings
@@ -57,8 +57,8 @@ namespace SeniorDownsizer
     }
 
     /// <summary>
-    /// Summary of function: Registers the Senior Downsizer mod in Content Manager and builds its Options -> Mod Settings UI.
-    /// Remarks, usage and other pertinent details: Organizes settings into General, Demographic & Simulation Tuning, and Advanced Settings groups,
+    /// Registers the Senior Downsizer mod in Content Manager and builds its Options -> Mod Settings UI.
+    /// Organizes settings into General, Demographic & Simulation Tuning, and Advanced Settings groups,
     /// exposing dropdowns for count bounds and age thresholds alongside numeric textboxes for pass limits and per-building unit caps.
     /// </summary>
     public class ModInfo : IUserMod
@@ -262,9 +262,9 @@ namespace SeniorDownsizer
     }
 
     /// <summary>
-    /// Summary of function: Periodically scans residential buildings on the simulation thread to relocate qualifying seniors
+    /// Periodically scans residential buildings on the simulation thread to relocate qualifying seniors
     /// into tagged districts (strictly prioritized over high-density failover), backfills tagged districts, and locks empty tagged units.
-    /// Remarks, usage and other pertinent details: Clears CitizenUnit.Flags.Home on unoccupied units in tagged districts so vanilla
+    /// Clears CitizenUnit.Flags.Home on unoccupied units in tagged districts so vanilla
     /// residential immigration cannot claim open slots between senior arrivals or after cim deaths, restoring Flags.Home on placement or release.
     /// </summary>
     public class DownsizerThread : ThreadingExtensionBase
@@ -431,8 +431,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Restores CitizenUnit.Flags.Home on any unoccupied units across cached tagged buildings.
-        /// Remarks, usage and other pertinent details: Called when the mod is released, disabled, or when unit locking is toggled off
+        /// Restores CitizenUnit.Flags.Home on any unoccupied units across cached tagged buildings.
+        /// Called when the mod is released, disabled, or when unit locking is toggled off
         /// so buildings return cleanly to standard vanilla immigration behavior.
         /// </summary>
         private void RestoreAllLockedUnits()
@@ -463,8 +463,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Ensures every linked unit in a residential building has CitizenUnit.Flags.Home restored.
-        /// Remarks, usage and other pertinent details: Prevents locked units from remaining hidden if a district is untagged or locking is disabled.
+        /// Ensures every linked unit in a residential building has CitizenUnit.Flags.Home restored.
+        /// Prevents locked units from remaining hidden if a district is untagged or locking is disabled.
         /// </summary>
         private void UnlockBuildingUnits(uint firstUnitId, CitizenUnit[] unitBuffer, int maxUnits, int maxUnitsPerBuilding)
         {
@@ -486,8 +486,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Evaluates whether a citizen meets the configured senior age and optional unemployment criteria.
-        /// Remarks, usage and other pertinent details: Avoids blocking newly transitioned seniors whose m_workBuilding reference has not yet cleared
+        /// Evaluates whether a citizen meets the configured senior age and optional unemployment criteria.
+        /// Avoids blocking newly transitioned seniors whose m_workBuilding reference has not yet cleared
         /// unless RequireUnemployed is explicitly enabled.
         /// </summary>
         private bool IsQualifyingSenior(Citizen c, int seniorAgeThreshold, bool requireUnemployed)
@@ -498,8 +498,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Identifies whether a residential sub-service is low-density (standard or eco).
-        /// Remarks, usage and other pertinent details: Supports both base ResidentialLow and Green Cities ResidentialLowEco.
+        /// Identifies whether a residential sub-service is low-density (standard or eco).
+        /// Supports both base ResidentialLow and Green Cities ResidentialLowEco.
         /// </summary>
         private bool IsLowDensityResidential(ItemClass.SubService subService)
         {
@@ -508,8 +508,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Identifies whether a residential sub-service is high-density (standard or eco).
-        /// Remarks, usage and other pertinent details: Supports both base ResidentialHigh and Green Cities ResidentialHighEco.
+        /// Identifies whether a residential sub-service is high-density (standard or eco).
+        /// Supports both base ResidentialHigh and Green Cities ResidentialHighEco.
         /// </summary>
         private bool IsHighDensityResidential(ItemClass.SubService subService)
         {
@@ -518,8 +518,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Bounds-checked helper determining whether a district ID is marked as a tagged senior district.
-        /// Remarks, usage and other pertinent details: Validates the district ID against the live _seniorDistrictCache length before indexing.
+        /// Bounds-checked helper determining whether a district ID is marked as a tagged senior district.
+        /// Validates the district ID against the live _seniorDistrictCache length before indexing.
         /// </summary>
         private bool IsTaggedDistrict(byte districtId)
         {
@@ -531,8 +531,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Rebuilds both the district tag lookup table and the compact list of residential building IDs inside tagged districts.
-        /// Remarks, usage and other pertinent details: Also unlocks any previously cached buildings that are no longer in a tagged district
+        /// Rebuilds both the district tag lookup table and the compact list of residential building IDs inside tagged districts.
+        /// Also unlocks any previously cached buildings that are no longer in a tagged district
         /// or when lockEmptyUnits is turned off.
         /// </summary>
         private bool RefreshDistrictAndBuildingCache(
@@ -629,8 +629,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Checks whether a building has available senior capacity, recognizing both unlocked and mod-locked empty units.
-        /// Remarks, usage and other pertinent details: Counts any created unit in the building's chain (up to maxUnitsPerBuilding) with 0 occupants
+        /// Checks whether a building has available senior capacity, recognizing both unlocked and mod-locked empty units.
+        /// Counts any created unit in the building's chain (up to maxUnitsPerBuilding) with 0 occupants
         /// as available senior space, plus partially occupied senior units (1..4 occupants) when aggregation is enabled.
         /// </summary>
         private bool HasSeniorCapacityInBuilding(
@@ -688,9 +688,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Places qualifying seniors into targetBuildingId, automatically unlocking CitizenUnit.Flags.Home on target units
+        /// Places qualifying seniors into targetBuildingId, automatically unlocking CitizenUnit.Flags.Home on target units
         /// before calling Citizen.SetHome.
-        /// Remarks, usage and other pertinent details: Handles both shared 5-slot aggregation and separate household placement across locked or unlocked units.
+        /// Handles both shared 5-slot aggregation and separate household placement across locked or unlocked units.
         /// </summary>
         private int PlaceSeniorsInBuilding(
             uint[] seniorIds,
@@ -766,9 +766,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Assigns qualifying seniors into targetBuildingId by filling partially occupied senior Home units first
+        /// Assigns qualifying seniors into targetBuildingId by filling partially occupied senior Home units first
         /// before unlocking and filling empty units.
-        /// Remarks, usage and other pertinent details: Restores CitizenUnit.Flags.Home on empty locked units right before assigning seniors via
+        /// Restores CitizenUnit.Flags.Home on empty locked units right before assigning seniors via
         /// Citizen.SetHome(cid, 0, unitId).
         /// </summary>
         private int AggregateSeniorsIntoBuilding(
@@ -884,9 +884,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Maintains a residential building inside a tagged senior district by evicting non-seniors, backfilling with
+        /// Maintains a residential building inside a tagged senior district by evicting non-seniors, backfilling with
         /// qualifying seniors, and locking any remaining unoccupied units so vanilla immigration cannot claim them after cim deaths or vacancies.
-        /// Remarks, usage and other pertinent details: Strips CitizenUnit.Flags.Home from empty units when lockEmptyUnits is true; units are
+        /// Strips CitizenUnit.Flags.Home from empty units when lockEmptyUnits is true; units are
         /// automatically re-unlocked as soon as seniors are placed into them.
         /// </summary>
         private void MaintainTaggedBuilding(
@@ -1011,9 +1011,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Scans all non-tagged residential buildings (low, high, and eco) from a rolling cursor to find qualifying
+        /// Scans all non-tagged residential buildings (low, high, and eco) from a rolling cursor to find qualifying
         /// seniors and places them into destinationBuildingId.
-        /// Remarks, usage and other pertinent details: Moves only the qualifying seniors via PlaceSeniorsInBuilding so younger household members
+        /// Moves only the qualifying seniors via PlaceSeniorsInBuilding so younger household members
         /// can remain in their original home without blocking senior egress.
         /// </summary>
         private bool PullQualifyingSeniorsIntoBuilding(
@@ -1118,8 +1118,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Finds an open residential home unit in any building outside tagged senior districts.
-        /// Remarks, usage and other pertinent details: Uses the live building buffer length as its upper bound and returns 0 if no open
+        /// Finds an open residential home unit in any building outside tagged senior districts.
+        /// Uses the live building buffer length as its upper bound and returns 0 if no open
         /// non-tagged housing exists, allowing SetHome(cid, 0, 0) to cleanly evict the household.
         /// </summary>
         private ushort FindOpenNonTaggedHome(BuildingManager bm, DistrictManager dm, ushort excludeBuildingId)
@@ -1160,9 +1160,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Inspects each home CitizenUnit in a non-tagged residential building and relocates qualifying seniors
+        /// Inspects each home CitizenUnit in a non-tagged residential building and relocates qualifying seniors
         /// into tagged senior districts or high-density failover housing.
-        /// Remarks, usage and other pertinent details: Strictly prioritizes tagged senior districts across all residential source types;
+        /// Strictly prioritizes tagged senior districts across all residential source types;
         /// high-density failover is evaluated only after all tagged district buildings are full and only for low-density sources.
         /// </summary>
         private void ProcessBuildingUnits(
@@ -1249,9 +1249,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Finds a building with open senior capacity, strictly checking every building in tagged senior districts first
+        /// Finds a building with open senior capacity, strictly checking every building in tagged senior districts first
         /// before considering High-Density Residential failover.
-        /// Remarks, usage and other pertinent details: Uses the pre-filtered _taggedBuildingIds cache so tagged districts always get first pick
+        /// Uses the pre-filtered _taggedBuildingIds cache so tagged districts always get first pick
         /// in O(N_tagged) time, falling over to non-tagged High-Density Residential only when every tagged building is full or none exist.
         /// </summary>
         private ushort FindOpenSeniorHome(
@@ -1299,8 +1299,8 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Checks the cached list of residential buildings inside tagged senior districts for open senior capacity.
-        /// Remarks, usage and other pertinent details: Keeps _taggedTargetIndex pinned to the current building while aggregation is enabled
+        /// Checks the cached list of residential buildings inside tagged senior districts for open senior capacity.
+        /// Keeps _taggedTargetIndex pinned to the current building while aggregation is enabled
         /// until it reaches 100% capacity, or advances round-robin when aggregation is disabled.
         /// </summary>
         private ushort FindOpenTaggedBuilding(
@@ -1343,9 +1343,9 @@ namespace SeniorDownsizer
         }
 
         /// <summary>
-        /// Summary of function: Scans the building buffer from a rolling cursor for a High-Density Residential building outside tagged districts
+        /// Scans the building buffer from a rolling cursor for a High-Density Residential building outside tagged districts
         /// that has open senior capacity.
-        /// Remarks, usage and other pertinent details: Invoked only when every tagged senior district building is at full capacity.
+        /// Invoked only when every tagged senior district building is at full capacity.
         /// </summary>
         private ushort FindOpenHighDensityHome(
             BuildingManager bm,
@@ -1390,6 +1390,3 @@ namespace SeniorDownsizer
         }
     }
 }
-
-
-// EOF
