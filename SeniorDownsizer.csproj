@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net35</TargetFramework>
+		<AssemblyName>SeniorDownsizer</AssemblyName>
+		<Title>Senior Downsizer</Title>
+		<AssemblyTitle>$(Title)</AssemblyTitle>
+		<Description>A Cities: Skylines senior population mod.</Description>
+		<Authors>Brian P. Heick</Authors>
+		<Copyright>Copyright © 2026 Brian P. Heick</Copyright>
+		<Product>$(Title)</Product>
+		<AssemblyVersion>1.0.0.0</AssemblyVersion>
+		<NoStdLib>true</NoStdLib>
+		<PlatformTarget>x64</PlatformTarget>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<IsPublishable>False</IsPublishable>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<IsPublishable>False</IsPublishable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\Assembly-CSharp.dll</HintPath>
+		</Reference>
+		<Reference Include="ColossalManaged">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\ColossalManaged.dll</HintPath>
+		</Reference>
+		<Reference Include="ICities">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\ICities.dll</HintPath>
+		</Reference>
+		<Reference Include="mscorlib">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\mscorlib.dll</HintPath>
+		</Reference>
+		<Reference Include="System">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\system.dll</HintPath>
+		</Reference>
+		<Reference Include="System.Core">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\System.Core.dll</HintPath>
+		</Reference>
+		<Reference Include="System.Xml">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\System.Xml.dll</HintPath>
+		</Reference>
+		<Reference Include="UnityEngine">
+			<HintPath>D:\Games\CitiesSkylines\Cities_Data\Managed\UnityEngine.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+	  <Exec Command="mkdir &quot;D:\Games\CitiesSkylines\Files\Mods\$(SolutionName)&quot;&#xD;&#xA;del &quot;D:\Games\CitiesSkylines\Files\Mods\$(SolutionName)\$(TargetFileName)&quot;&#xD;&#xA;xcopy /y &quot;$(TargetPath)&quot; &quot;D:\Games\CitiesSkylines\Files\Mods\$(SolutionName)&quot;" />
+	</Target>
+
+</Project>

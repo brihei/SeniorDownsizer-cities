@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37203.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeniorDownsizer", "SeniorDownsizer.csproj", "{FB340068-753C-43F2-B878-D23E1537E900}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FB340068-753C-43F2-B878-D23E1537E900}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB340068-753C-43F2-B878-D23E1537E900}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB340068-753C-43F2-B878-D23E1537E900}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB340068-753C-43F2-B878-D23E1537E900}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {48702775-89F1-4C4D-8BB6-3051F6AB5705}
+	EndGlobalSection
+EndGlobal
